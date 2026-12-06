@@ -1,0 +1,11 @@
+title: Obfuscated Encoded PowerShell Execution
+id: securesphere-sigma-08-encoded-powershell
+status: stable
+level: critical
+tags:
+  - attack.t1059.001
+detection:
+  selection:
+    process_name|contains: powershell
+    message|contains: -EncodedCommand
+  condition: selection
