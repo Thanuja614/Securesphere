@@ -1,0 +1,11 @@
+title: Cloud Metadata Service SSRF Access Attempt
+id: securesphere-sigma-13-ssrf-imds-probe
+status: stable
+level: critical
+tags:
+  - attack.t1552.005
+detection:
+  selection:
+    event_type: http_proxy
+    message|contains: 169.254.169.254
+  condition: selection
