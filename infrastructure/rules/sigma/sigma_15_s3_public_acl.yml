@@ -1,0 +1,11 @@
+title: Cloud Object Storage Bucket Exposed Publicly
+id: securesphere-sigma-15-s3-public-acl
+status: stable
+level: high
+tags:
+  - attack.t1530
+detection:
+  selection:
+    event_type: cspm_audit
+    message|contains: public-read-write
+  condition: selection
