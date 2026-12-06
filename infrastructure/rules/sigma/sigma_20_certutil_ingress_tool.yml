@@ -1,0 +1,11 @@
+title: Living-off-the-Land Certutil File Ingress
+id: securesphere-sigma-20-certutil-ingress-tool
+status: stable
+level: high
+tags:
+  - attack.t1105
+detection:
+  selection:
+    process_name|contains: certutil
+    message|contains: -urlcache
+  condition: selection
