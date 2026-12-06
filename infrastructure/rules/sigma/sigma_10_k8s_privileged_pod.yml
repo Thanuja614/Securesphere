@@ -1,0 +1,11 @@
+title: Kubernetes Privileged Container Deployment
+id: securesphere-sigma-10-k8s-privileged-pod
+status: stable
+level: high
+tags:
+  - attack.t1611
+detection:
+  selection:
+    event_type: k8s_audit
+    message|contains: privileged=true
+  condition: selection
