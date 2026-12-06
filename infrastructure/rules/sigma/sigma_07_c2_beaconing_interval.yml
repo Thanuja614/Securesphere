@@ -1,0 +1,11 @@
+title: Periodic Outbound C2 Beaconing Pattern
+id: securesphere-sigma-07-c2-beaconing-interval
+status: stable
+level: high
+tags:
+  - attack.t1071.001
+detection:
+  selection:
+    event_type: network_flow
+    message|contains: periodic_beacon
+  condition: selection
