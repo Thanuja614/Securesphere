@@ -1,0 +1,11 @@
+title: LSASS Process Memory Credential Access
+id: securesphere-sigma-17-lsass-memory-dump
+status: stable
+level: critical
+tags:
+  - attack.t1003.001
+detection:
+  selection:
+    process_name|contains: procdump
+    message|contains: lsass.exe
+  condition: selection
