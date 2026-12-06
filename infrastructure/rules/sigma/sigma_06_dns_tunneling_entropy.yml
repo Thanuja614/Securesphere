@@ -1,0 +1,11 @@
+title: DNS Tunneling High-Entropy Subdomain Query
+id: securesphere-sigma-06-dns-tunneling-entropy
+status: stable
+level: high
+tags:
+  - attack.t1071.004
+detection:
+  selection:
+    protocol: dns
+    message|contains: high_entropy_label
+  condition: selection
