@@ -1,0 +1,7 @@
+id: pb-public-bucket-remediate
+trigger: cspm.finding == public_acl
+approval_required: true
+steps:
+  - apply_private_acl
+  - enable_access_logging
+  - capture_compliance_evidence
