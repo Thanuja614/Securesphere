@@ -1,0 +1,7 @@
+id: pb-c2-egress-block
+trigger: network.beacon_score >= 0.85
+approval_required: true
+steps:
+  - block_egress_indicator
+  - enrich_stix_bundle
+  - notify_netsec_oncall
