@@ -1,0 +1,7 @@
+name: Detection Rule Request
+description: Propose a new Sigma or YARA signature
+body:
+  - type: input
+    id: mitre
+    attributes:
+      label: MITRE ATT&CK Technique
