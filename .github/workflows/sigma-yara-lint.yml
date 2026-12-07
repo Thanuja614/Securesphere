@@ -1,0 +1,11 @@
+name: Detection Rules Lint
+on:
+  pull_request:
+    paths:
+      - 'infrastructure/rules/**'
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pytest backend/tests/detection_rules backend/tests/yara_rules
