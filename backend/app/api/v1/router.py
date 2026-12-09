@@ -12,6 +12,7 @@ from app.api.v1.endpoints import (
     health,
     iam,
     incidents,
+    intelligence,
     logs,
     malware,
     ml_analytics,
@@ -34,3 +35,4 @@ api_v1_router.include_router(threat_intel.router)
 api_v1_router.include_router(network.router)
 api_v1_router.include_router(malware.router)
 api_v1_router.include_router(ml_analytics.router)
+api_v1_router.include_router(intelligence.router)
