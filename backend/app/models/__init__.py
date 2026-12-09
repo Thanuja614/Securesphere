@@ -15,6 +15,7 @@ from app.models.iam import (
 from app.models.incidents import Incident, IncidentEvidence, IncidentTask, IncidentTimelineEntry
 from app.models.logs import LogSource, SecurityEvent
 from app.models.organization import Organization, PasswordPolicy
+from app.models.threat_intel import IndicatorRelationship, ThreatIndicator
 from app.models.vulnerabilities import AssetVulnerability, Vulnerability
 
 __all__ = [
@@ -28,6 +29,7 @@ __all__ = [
     "IncidentEvidence",
     "IncidentTask",
     "IncidentTimelineEntry",
+    "IndicatorRelationship",
     "LogSource",
     "MFABackupCode",
     "Organization",
@@ -38,6 +40,7 @@ __all__ = [
     "SecurityAlert",
     "SecurityEvent",
     "SoftwareInventory",
+    "ThreatIndicator",
     "User",
     "UserRole",
     "UserSession",

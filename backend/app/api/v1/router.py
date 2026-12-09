@@ -13,6 +13,7 @@ from app.api.v1.endpoints import (
     iam,
     incidents,
     logs,
+    threat_intel,
     vulnerabilities,
 )
 
@@ -26,3 +27,4 @@ api_v1_router.include_router(detection.router)
 api_v1_router.include_router(incidents.router)
 api_v1_router.include_router(vulnerabilities.router)
 api_v1_router.include_router(dashboard.router)
+api_v1_router.include_router(threat_intel.router)
