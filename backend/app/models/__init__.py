@@ -2,6 +2,11 @@
 
 from app.models.assets import Asset, AssetRelationship, AuthorizationScope, SoftwareInventory
 from app.models.detection import DetectionRule, SecurityAlert
+from app.models.enterprise_ops import (
+    EndpointAgentRecord,
+    ExternalExposureRecord,
+    SecurityConfigBaseline,
+)
 from app.models.iam import (
     AuditLog,
     MFABackupCode,
@@ -30,6 +35,8 @@ __all__ = [
     "AuditLog",
     "AuthorizationScope",
     "DetectionRule",
+    "EndpointAgentRecord",
+    "ExternalExposureRecord",
     "FileAnalysisRecord",
     "Incident",
     "IncidentEvidence",
@@ -46,6 +53,7 @@ __all__ = [
     "Role",
     "RolePermission",
     "SecurityAlert",
+    "SecurityConfigBaseline",
     "SecurityEvent",
     "SecurityRecommendation",
     "SoftwareInventory",
