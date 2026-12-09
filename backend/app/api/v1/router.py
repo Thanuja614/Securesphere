@@ -10,6 +10,7 @@ from app.api.v1.endpoints import (
     dashboard,
     detection,
     enterprise_ops,
+    governance,
     health,
     iam,
     incidents,
@@ -38,3 +39,4 @@ api_v1_router.include_router(malware.router)
 api_v1_router.include_router(ml_analytics.router)
 api_v1_router.include_router(intelligence.router)
 api_v1_router.include_router(enterprise_ops.router)
+api_v1_router.include_router(governance.router)
