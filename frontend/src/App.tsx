@@ -5,9 +5,11 @@ import { EmptyState } from "./components/ui/EmptyState";
 import { AlertQueueView } from "./features/alerts/AlertQueueView";
 import { AssetInventoryView } from "./features/assets/AssetInventoryView";
 import { AuthScreen } from "./features/auth/AuthScreen";
+import { SocDashboardView } from "./features/dashboard/SocDashboardView";
 import { IamAdminView } from "./features/iam/IamAdminView";
 import { IncidentWorkspaceView } from "./features/incidents/IncidentWorkspaceView";
 import { LogExplorerView } from "./features/logs/LogExplorerView";
+import { VulnerabilityView } from "./features/vulnerabilities/VulnerabilityView";
 import type { AuthenticatedUser } from "./types/api";
 
 const SECTION_TITLES: Record<NavSectionId, { title: string; subtitle: string }> = {
@@ -74,7 +76,9 @@ export function App() {
       onSelectNav={setActiveNav}
       onLogout={handleLogout}
     >
-      {activeNav === "iam" ? (
+      {activeNav === "dashboard" ? (
+        <SocDashboardView />
+      ) : activeNav === "iam" ? (
         <IamAdminView />
       ) : activeNav === "assets" ? (
         <AssetInventoryView />
@@ -84,6 +88,8 @@ export function App() {
         <AlertQueueView />
       ) : activeNav === "incidents" ? (
         <IncidentWorkspaceView />
+      ) : activeNav === "vulnerabilities" ? (
+        <VulnerabilityView />
       ) : (
         <div className="space-y-4">
           <div className="border-b border-soc-border pb-3">

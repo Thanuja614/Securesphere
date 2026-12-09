@@ -7,6 +7,7 @@ from fastapi import APIRouter
 from app.api.v1.endpoints import (
     assets,
     auth,
+    dashboard,
     detection,
     health,
     iam,
@@ -24,3 +25,4 @@ api_v1_router.include_router(logs.router)
 api_v1_router.include_router(detection.router)
 api_v1_router.include_router(incidents.router)
 api_v1_router.include_router(vulnerabilities.router)
+api_v1_router.include_router(dashboard.router)
