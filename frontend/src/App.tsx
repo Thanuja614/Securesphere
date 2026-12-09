@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { authApi, clearTokens, getStoredTokens } from "./api/client";
 import { SocShell, type NavSectionId } from "./components/layout/SocShell";
 import { EmptyState } from "./components/ui/EmptyState";
+import { AlertQueueView } from "./features/alerts/AlertQueueView";
 import { AssetInventoryView } from "./features/assets/AssetInventoryView";
 import { AuthScreen } from "./features/auth/AuthScreen";
 import { IamAdminView } from "./features/iam/IamAdminView";
+import { IncidentWorkspaceView } from "./features/incidents/IncidentWorkspaceView";
 import { LogExplorerView } from "./features/logs/LogExplorerView";
 import type { AuthenticatedUser } from "./types/api";
 
@@ -78,6 +80,10 @@ export function App() {
         <AssetInventoryView />
       ) : activeNav === "logs" ? (
         <LogExplorerView />
+      ) : activeNav === "alerts" ? (
+        <AlertQueueView />
+      ) : activeNav === "incidents" ? (
+        <IncidentWorkspaceView />
       ) : (
         <div className="space-y-4">
           <div className="border-b border-soc-border pb-3">
