@@ -12,6 +12,7 @@ from app.models.iam import (
     UserRole,
     UserSession,
 )
+from app.models.incidents import Incident, IncidentEvidence, IncidentTask, IncidentTimelineEntry
 from app.models.logs import LogSource, SecurityEvent
 from app.models.organization import Organization, PasswordPolicy
 
@@ -21,6 +22,10 @@ __all__ = [
     "AuditLog",
     "AuthorizationScope",
     "DetectionRule",
+    "Incident",
+    "IncidentEvidence",
+    "IncidentTask",
+    "IncidentTimelineEntry",
     "LogSource",
     "MFABackupCode",
     "Organization",
