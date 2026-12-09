@@ -5,6 +5,7 @@ import { EmptyState } from "./components/ui/EmptyState";
 import { AssetInventoryView } from "./features/assets/AssetInventoryView";
 import { AuthScreen } from "./features/auth/AuthScreen";
 import { IamAdminView } from "./features/iam/IamAdminView";
+import { LogExplorerView } from "./features/logs/LogExplorerView";
 import type { AuthenticatedUser } from "./types/api";
 
 const SECTION_TITLES: Record<NavSectionId, { title: string; subtitle: string }> = {
@@ -75,6 +76,8 @@ export function App() {
         <IamAdminView />
       ) : activeNav === "assets" ? (
         <AssetInventoryView />
+      ) : activeNav === "logs" ? (
+        <LogExplorerView />
       ) : (
         <div className="space-y-4">
           <div className="border-b border-soc-border pb-3">
