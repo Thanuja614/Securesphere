@@ -15,10 +15,12 @@ from app.models.iam import (
 from app.models.incidents import Incident, IncidentEvidence, IncidentTask, IncidentTimelineEntry
 from app.models.logs import LogSource, SecurityEvent
 from app.models.organization import Organization, PasswordPolicy
+from app.models.vulnerabilities import AssetVulnerability, Vulnerability
 
 __all__ = [
     "Asset",
     "AssetRelationship",
+    "AssetVulnerability",
     "AuditLog",
     "AuthorizationScope",
     "DetectionRule",
@@ -39,4 +41,5 @@ __all__ = [
     "User",
     "UserRole",
     "UserSession",
+    "Vulnerability",
 ]
