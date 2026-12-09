@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import assets, auth, detection, health, iam, logs
+from app.api.v1.endpoints import assets, auth, detection, health, iam, incidents, logs
 
 api_v1_router = APIRouter()
 api_v1_router.include_router(health.router)
@@ -13,3 +13,4 @@ api_v1_router.include_router(iam.router)
 api_v1_router.include_router(assets.router)
 api_v1_router.include_router(logs.router)
 api_v1_router.include_router(detection.router)
+api_v1_router.include_router(incidents.router)
