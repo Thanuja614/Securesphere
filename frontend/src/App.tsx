@@ -8,7 +8,10 @@ import { AuthScreen } from "./features/auth/AuthScreen";
 import { SocDashboardView } from "./features/dashboard/SocDashboardView";
 import { IamAdminView } from "./features/iam/IamAdminView";
 import { IncidentWorkspaceView } from "./features/incidents/IncidentWorkspaceView";
+import { ThreatIntelView } from "./features/intel/ThreatIntelView";
 import { LogExplorerView } from "./features/logs/LogExplorerView";
+import { MalwareAnalysisView } from "./features/malware/MalwareAnalysisView";
+import { NetworkMonitorView } from "./features/network/NetworkMonitorView";
 import { VulnerabilityView } from "./features/vulnerabilities/VulnerabilityView";
 import type { AuthenticatedUser } from "./types/api";
 
@@ -90,6 +93,12 @@ export function App() {
         <IncidentWorkspaceView />
       ) : activeNav === "vulnerabilities" ? (
         <VulnerabilityView />
+      ) : activeNav === "threat-intel" ? (
+        <ThreatIntelView />
+      ) : activeNav === "network" ? (
+        <NetworkMonitorView />
+      ) : activeNav === "malware" ? (
+        <MalwareAnalysisView />
       ) : (
         <div className="space-y-4">
           <div className="border-b border-soc-border pb-3">
