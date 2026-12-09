@@ -1,6 +1,7 @@
 """SQLAlchemy ORM model registry for Alembic metadata discovery."""
 
 from app.models.assets import Asset, AssetRelationship, AuthorizationScope, SoftwareInventory
+from app.models.detection import DetectionRule, SecurityAlert
 from app.models.iam import (
     AuditLog,
     MFABackupCode,
@@ -19,6 +20,7 @@ __all__ = [
     "AssetRelationship",
     "AuditLog",
     "AuthorizationScope",
+    "DetectionRule",
     "LogSource",
     "MFABackupCode",
     "Organization",
@@ -26,6 +28,7 @@ __all__ = [
     "Permission",
     "Role",
     "RolePermission",
+    "SecurityAlert",
     "SecurityEvent",
     "SoftwareInventory",
     "User",
