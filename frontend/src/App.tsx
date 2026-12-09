@@ -1,39 +1,22 @@
 import { useEffect, useState } from "react";
 import { authApi, clearTokens, getStoredTokens } from "./api/client";
 import { SocShell, type NavSectionId } from "./components/layout/SocShell";
-import { EmptyState } from "./components/ui/EmptyState";
 import { AlertQueueView } from "./features/alerts/AlertQueueView";
 import { AssetInventoryView } from "./features/assets/AssetInventoryView";
 import { AuthScreen } from "./features/auth/AuthScreen";
+import { CompliancePostureView } from "./features/compliance/CompliancePostureView";
 import { SocDashboardView } from "./features/dashboard/SocDashboardView";
 import { IamAdminView } from "./features/iam/IamAdminView";
 import { IncidentWorkspaceView } from "./features/incidents/IncidentWorkspaceView";
 import { ThreatIntelView } from "./features/intel/ThreatIntelView";
+import { InvestigationWorkspaceView } from "./features/investigations/InvestigationWorkspaceView";
 import { LogExplorerView } from "./features/logs/LogExplorerView";
 import { MalwareAnalysisView } from "./features/malware/MalwareAnalysisView";
+import { AnomalyMlView } from "./features/ml/AnomalyMlView";
 import { NetworkMonitorView } from "./features/network/NetworkMonitorView";
+import { PlaybooksView } from "./features/playbooks/PlaybooksView";
 import { VulnerabilityView } from "./features/vulnerabilities/VulnerabilityView";
 import type { AuthenticatedUser } from "./types/api";
-
-const SECTION_TITLES: Record<NavSectionId, { title: string; subtitle: string }> = {
-  dashboard: {
-    title: "Security Operations Overview",
-    subtitle: "Organizational security posture, open incidents, alert queue, and telemetry health.",
-  },
-  alerts: { title: "Alert Triage Queue", subtitle: "Detection rules, alert deduplication, and escalation." },
-  incidents: { title: "Incident Response", subtitle: "Active cases, tasks, timelines, and evidence locker." },
-  investigations: { title: "Investigation Workspace", subtitle: "Correlated attack chains and analyst notes." },
-  assets: { title: "Authorized Asset Inventory", subtitle: "Servers, endpoints, software, and scope controls." },
-  vulnerabilities: { title: "Vulnerability Management", subtitle: "CVE prioritization, CVSS scoring, and patching." },
-  logs: { title: "Security Log Explorer", subtitle: "Normalized JSON, CSV, Syslog, and CEF event search." },
-  network: { title: "Network Security Monitor", subtitle: "Authorized passive flow and DNS telemetry." },
-  "threat-intel": { title: "Threat Intelligence", subtitle: "STIX indicators, reputation, and expiry tracking." },
-  malware: { title: "Static File & Malware Analysis", subtitle: "Hash lookup, metadata, and YARA scanning." },
-  "anomaly-ml": { title: "AI Anomaly Detection", subtitle: "Explainable ML risk scoring and evaluation metrics." },
-  compliance: { title: "Compliance & Security Posture", subtitle: "ISO 27001, NIST CSF, CIS, and SOC 2 evidence." },
-  playbooks: { title: "Automation Playbooks", subtitle: "Approval-gated defensive orchestration workflows." },
-  iam: { title: "Identity & Access Security", subtitle: "Users, RBAC roles, MFA, sessions, and audit logs." },
-};
 
 export function App() {
   const [user, setUser] = useState<AuthenticatedUser | null>(null);
@@ -70,7 +53,38 @@ export function App() {
     return <AuthScreen onAuthenticated={setUser} />;
   }
 
-  const meta = SECTION_TITLES[activeNav];
+  function renderSection() {
+    switch (activeNav) {
+      case "dashboard":
+        return <SocDashboardView />;
+      case "alerts":
+        return <AlertQueueView />;
+      case "incidents":
+        return <IncidentWorkspaceView />;
+      case "investigations":
+        return <InvestigationWorkspaceView />;
+      case "logs":
+        return <LogExplorerView />;
+      case "network":
+        return <NetworkMonitorView />;
+      case "threat-intel":
+        return <ThreatIntelView />;
+      case "malware":
+        return <MalwareAnalysisView />;
+      case "anomaly-ml":
+        return <AnomalyMlView />;
+      case "assets":
+        return <AssetInventoryView />;
+      case "vulnerabilities":
+        return <VulnerabilityView />;
+      case "compliance":
+        return <CompliancePostureView />;
+      case "playbooks":
+        return <PlaybooksView />;
+      case "iam":
+        return <IamAdminView />;
+    }
+  }
 
   return (
     <SocShell
@@ -79,39 +93,7 @@ export function App() {
       onSelectNav={setActiveNav}
       onLogout={handleLogout}
     >
-      {activeNav === "dashboard" ? (
-        <SocDashboardView />
-      ) : activeNav === "iam" ? (
-        <IamAdminView />
-      ) : activeNav === "assets" ? (
-        <AssetInventoryView />
-      ) : activeNav === "logs" ? (
-        <LogExplorerView />
-      ) : activeNav === "alerts" ? (
-        <AlertQueueView />
-      ) : activeNav === "incidents" ? (
-        <IncidentWorkspaceView />
-      ) : activeNav === "vulnerabilities" ? (
-        <VulnerabilityView />
-      ) : activeNav === "threat-intel" ? (
-        <ThreatIntelView />
-      ) : activeNav === "network" ? (
-        <NetworkMonitorView />
-      ) : activeNav === "malware" ? (
-        <MalwareAnalysisView />
-      ) : (
-        <div className="space-y-4">
-          <div className="border-b border-soc-border pb-3">
-            <h1 className="text-lg font-semibold text-soc-ink">{meta.title}</h1>
-            <p className="text-xs text-soc-muted">{meta.subtitle}</p>
-          </div>
-
-          <EmptyState
-            title={`${meta.title} Ready`}
-            description="Module backend APIs and live operational views are connected progressively across Phase 1 and Phase 2 pull requests."
-          />
-        </div>
-      )}
+      {renderSection()}
     </SocShell>
   );
 }
