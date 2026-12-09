@@ -15,12 +15,14 @@ from app.models.iam import (
 from app.models.incidents import Incident, IncidentEvidence, IncidentTask, IncidentTimelineEntry
 from app.models.logs import LogSource, SecurityEvent
 from app.models.malware import FileAnalysisRecord, YaraRule
+from app.models.ml_analytics import AnomalyDetectionResult, MLModelEvaluation
 from app.models.network import NetworkFlowEvent
 from app.models.organization import Organization, PasswordPolicy
 from app.models.threat_intel import IndicatorRelationship, ThreatIndicator
 from app.models.vulnerabilities import AssetVulnerability, Vulnerability
 
 __all__ = [
+    "AnomalyDetectionResult",
     "Asset",
     "AssetRelationship",
     "AssetVulnerability",
@@ -35,6 +37,7 @@ __all__ = [
     "IndicatorRelationship",
     "LogSource",
     "MFABackupCode",
+    "MLModelEvaluation",
     "NetworkFlowEvent",
     "Organization",
     "PasswordPolicy",
