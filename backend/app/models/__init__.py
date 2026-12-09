@@ -14,6 +14,7 @@ from app.models.iam import (
 )
 from app.models.incidents import Incident, IncidentEvidence, IncidentTask, IncidentTimelineEntry
 from app.models.logs import LogSource, SecurityEvent
+from app.models.malware import FileAnalysisRecord, YaraRule
 from app.models.network import NetworkFlowEvent
 from app.models.organization import Organization, PasswordPolicy
 from app.models.threat_intel import IndicatorRelationship, ThreatIndicator
@@ -26,6 +27,7 @@ __all__ = [
     "AuditLog",
     "AuthorizationScope",
     "DetectionRule",
+    "FileAnalysisRecord",
     "Incident",
     "IncidentEvidence",
     "IncidentTask",
@@ -47,4 +49,5 @@ __all__ = [
     "UserRole",
     "UserSession",
     "Vulnerability",
+    "YaraRule",
 ]
