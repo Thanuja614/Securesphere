@@ -11,6 +11,7 @@ from app.models.iam import (
     UserRole,
     UserSession,
 )
+from app.models.logs import LogSource, SecurityEvent
 from app.models.organization import Organization, PasswordPolicy
 
 __all__ = [
@@ -18,12 +19,14 @@ __all__ = [
     "AssetRelationship",
     "AuditLog",
     "AuthorizationScope",
+    "LogSource",
     "MFABackupCode",
     "Organization",
     "PasswordPolicy",
     "Permission",
     "Role",
     "RolePermission",
+    "SecurityEvent",
     "SoftwareInventory",
     "User",
     "UserRole",
