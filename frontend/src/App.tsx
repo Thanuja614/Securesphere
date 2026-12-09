@@ -3,6 +3,7 @@ import { authApi, clearTokens, getStoredTokens } from "./api/client";
 import { SocShell, type NavSectionId } from "./components/layout/SocShell";
 import { EmptyState } from "./components/ui/EmptyState";
 import { AuthScreen } from "./features/auth/AuthScreen";
+import { IamAdminView } from "./features/iam/IamAdminView";
 import type { AuthenticatedUser } from "./types/api";
 
 const SECTION_TITLES: Record<NavSectionId, { title: string; subtitle: string }> = {
@@ -69,17 +70,21 @@ export function App() {
       onSelectNav={setActiveNav}
       onLogout={handleLogout}
     >
-      <div className="space-y-4">
-        <div className="border-b border-soc-border pb-3">
-          <h1 className="text-lg font-semibold text-soc-ink">{meta.title}</h1>
-          <p className="text-xs text-soc-muted">{meta.subtitle}</p>
-        </div>
+      {activeNav === "iam" ? (
+        <IamAdminView />
+      ) : (
+        <div className="space-y-4">
+          <div className="border-b border-soc-border pb-3">
+            <h1 className="text-lg font-semibold text-soc-ink">{meta.title}</h1>
+            <p className="text-xs text-soc-muted">{meta.subtitle}</p>
+          </div>
 
-        <EmptyState
-          title={`${meta.title} Ready`}
-          description="Module backend APIs and live operational views are connected progressively across Phase 1 and Phase 2 pull requests."
-        />
-      </div>
+          <EmptyState
+            title={`${meta.title} Ready`}
+            description="Module backend APIs and live operational views are connected progressively across Phase 1 and Phase 2 pull requests."
+          />
+        </div>
+      )}
     </SocShell>
   );
 }

@@ -34,6 +34,13 @@ EXCLUDED_DIRS = {
     "test-results",
 }
 
+EXCLUDED_FILES = {
+    "package-lock.json",
+    "yarn.lock",
+    "pnpm-lock.yaml",
+    "poetry.lock",
+}
+
 LANGUAGE_MAP = {
     ".py": "Python",
     ".ts": "TypeScript",
@@ -114,7 +121,7 @@ def main() -> int:
         if not path.is_file():
             continue
         rel = path.relative_to(ROOT)
-        if any(part in EXCLUDED_DIRS for part in rel.parts):
+        if path.name in EXCLUDED_FILES or any(part in EXCLUDED_DIRS for part in rel.parts):
             continue
         lang = LANGUAGE_MAP.get(path.suffix.lower())
         if not lang:
