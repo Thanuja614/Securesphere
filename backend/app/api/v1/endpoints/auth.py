@@ -18,6 +18,9 @@ from app.schemas.auth import (
     BootstrapOrganizationRequest,
     ChangePasswordRequest,
     LoginRequest,
+    MFADisableRequest,
+    MFAEnrollResponse,
+    MFAVerifyRequest,
     RefreshTokenRequest,
     TokenPairResponse,
 )
@@ -30,6 +33,7 @@ from app.services.auth_service import (
     revoke_session_by_access_or_refresh,
     rotate_refresh_token,
 )
+from app.services.mfa_service import activate_mfa, disable_mfa, enroll_mfa
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -141,3 +145,32 @@ def change_password(
     )
     db.commit()
     return MessageResponse(message="Password updated successfully.")
+
+
+@router.post("/mfa/enroll", response_model=MFAEnrollResponse, summary="Enroll TOTP MFA and backup codes")
+def mfa_enroll(
+    principal: CurrentPrincipal = Depends(get_current_principal),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> MFAEnrollResponse:
+    return enroll_mfa(db, principal.user, settings)
+
+
+@router.post("/mfa/verify", response_model=MessageResponse, summary="Verify TOTP code to activate MFA")
+def mfa_verify(
+    payload: MFAVerifyRequest,
+    principal: CurrentPrincipal = Depends(get_current_principal),
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    activate_mfa(db, principal.user, payload.code)
+    return MessageResponse(message="Multi-factor authentication enabled.")
+
+
+@router.post("/mfa/disable", response_model=MessageResponse, summary="Disable MFA after verification")
+def mfa_disable(
+    payload: MFADisableRequest,
+    principal: CurrentPrincipal = Depends(get_current_principal),
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    disable_mfa(db, principal.user, payload.password, payload.code)
+    return MessageResponse(message="Multi-factor authentication disabled.")
