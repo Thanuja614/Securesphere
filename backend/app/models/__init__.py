@@ -7,6 +7,7 @@ from app.models.enterprise_ops import (
     ExternalExposureRecord,
     SecurityConfigBaseline,
 )
+from app.models.governance import AutomationPlaybook, ComplianceControl, PlaybookExecution
 from app.models.iam import (
     AuditLog,
     MFABackupCode,
@@ -34,6 +35,8 @@ __all__ = [
     "AssetVulnerability",
     "AuditLog",
     "AuthorizationScope",
+    "AutomationPlaybook",
+    "ComplianceControl",
     "DetectionRule",
     "EndpointAgentRecord",
     "ExternalExposureRecord",
@@ -50,6 +53,7 @@ __all__ = [
     "Organization",
     "PasswordPolicy",
     "Permission",
+    "PlaybookExecution",
     "Role",
     "RolePermission",
     "SecurityAlert",
