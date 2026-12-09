@@ -64,3 +64,24 @@ class AuthenticatedUserResponse(BaseModel):
     roles: list[str]
     permissions: list[str]
     last_login_at: datetime | None = None
+
+
+class MFAEnrollResponse(BaseModel):
+    """TOTP enrollment secret, otpauth URI, and plaintext one-time backup codes."""
+
+    secret: str
+    provisioning_uri: str
+    backup_codes: list[str]
+
+
+class MFAVerifyRequest(BaseModel):
+    """TOTP verification code to activate or validate MFA."""
+
+    code: str = Field(min_length=6, max_length=16)
+
+
+class MFADisableRequest(BaseModel):
+    """Authenticated verification to disable MFA on an account."""
+
+    password: str = Field(min_length=1, max_length=128)
+    code: str = Field(min_length=6, max_length=16)
