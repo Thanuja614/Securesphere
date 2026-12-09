@@ -13,6 +13,7 @@ from app.models.iam import (
     UserSession,
 )
 from app.models.incidents import Incident, IncidentEvidence, IncidentTask, IncidentTimelineEntry
+from app.models.intelligence import SecurityRecommendation, ThreatInvestigation
 from app.models.logs import LogSource, SecurityEvent
 from app.models.malware import FileAnalysisRecord, YaraRule
 from app.models.ml_analytics import AnomalyDetectionResult, MLModelEvaluation
@@ -46,8 +47,10 @@ __all__ = [
     "RolePermission",
     "SecurityAlert",
     "SecurityEvent",
+    "SecurityRecommendation",
     "SoftwareInventory",
     "ThreatIndicator",
+    "ThreatInvestigation",
     "User",
     "UserRole",
     "UserSession",
