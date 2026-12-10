@@ -1,0 +1,9 @@
+{
+  "title": "SecureSphere SOC Operations",
+  "panels": [
+    "Events/sec",
+    "Open Critical Alerts",
+    "MTTR",
+    "Rate Limit 429s"
+  ]
+}
