@@ -14,6 +14,7 @@ from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.core.middleware import SecurityContextMiddleware
+from app.core.rate_limiter import RateLimitMiddleware
 
 logger = get_logger("securesphere.app")
 
@@ -55,6 +56,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     if settings_override is not None:
         app.dependency_overrides[get_settings] = lambda: settings_override
 
+    app.add_middleware(RateLimitMiddleware, use_memory_fallback=(settings.app_env == "test"))
     app.add_middleware(SecurityContextMiddleware)
     app.add_middleware(
         CORSMiddleware,

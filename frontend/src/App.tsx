@@ -6,6 +6,8 @@ import { AssetInventoryView } from "./features/assets/AssetInventoryView";
 import { AuthScreen } from "./features/auth/AuthScreen";
 import { CompliancePostureView } from "./features/compliance/CompliancePostureView";
 import { SocDashboardView } from "./features/dashboard/SocDashboardView";
+import { AttackSurfaceConfigView } from "./features/enterprise/AttackSurfaceConfigView";
+import { EnterpriseExpansionView } from "./features/enterprise/EnterpriseExpansionView";
 import { IamAdminView } from "./features/iam/IamAdminView";
 import { IncidentWorkspaceView } from "./features/incidents/IncidentWorkspaceView";
 import { ThreatIntelView } from "./features/intel/ThreatIntelView";
@@ -77,6 +79,10 @@ export function App() {
         return <AssetInventoryView />;
       case "vulnerabilities":
         return <VulnerabilityView />;
+      case "attack-surface":
+        return <AttackSurfaceConfigView />;
+      case "expansion":
+        return <EnterpriseExpansionView />;
       case "compliance":
         return <CompliancePostureView />;
       case "playbooks":

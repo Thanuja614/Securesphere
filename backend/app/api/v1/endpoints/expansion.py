@@ -45,6 +45,14 @@ def evaluate_cloud_posture(
     return expansion_service.check_cloud_posture(db, principal.organization_id, payload)
 
 
+@router.get("/dlp/events", response_model=list[DlpEventResponse])
+def list_dlp_findings(
+    principal: CurrentPrincipal = Depends(require_permission("alerts:read")),
+    db: Session = Depends(get_db),
+) -> list[DlpEventResponse]:
+    return expansion_service.list_dlp_events(db, principal.organization_id)
+
+
 @router.post("/dlp/scan", response_model=list[DlpEventResponse], status_code=status.HTTP_201_CREATED)
 def scan_dlp_secrets(
     payload: DlpScanRequest,
@@ -57,6 +65,14 @@ def scan_dlp_secrets(
         payload,
         actor=principal.user,
     )
+
+
+@router.get("/forensics/cases", response_model=list[ForensicCaseResponse])
+def list_forensic_cases(
+    principal: CurrentPrincipal = Depends(require_permission("incidents:read")),
+    db: Session = Depends(get_db),
+) -> list[ForensicCaseResponse]:
+    return expansion_service.list_forensic_cases(db, principal.organization_id)
 
 
 @router.post("/forensics/cases", response_model=ForensicCaseResponse, status_code=status.HTTP_201_CREATED)
@@ -93,6 +109,14 @@ def add_custody_event(
     )
 
 
+@router.get("/tprm/vendors", response_model=list[VendorRiskResponse])
+def list_vendors(
+    principal: CurrentPrincipal = Depends(require_permission("compliance:read")),
+    db: Session = Depends(get_db),
+) -> list[VendorRiskResponse]:
+    return expansion_service.list_vendor_risks(db, principal.organization_id)
+
+
 @router.post("/tprm/vendors", response_model=VendorRiskResponse, status_code=status.HTTP_201_CREATED)
 def register_vendor(
     payload: VendorRiskCreate,
@@ -100,6 +124,14 @@ def register_vendor(
     db: Session = Depends(get_db),
 ) -> VendorRiskResponse:
     return expansion_service.register_vendor_risk(db, principal.organization_id, payload)
+
+
+@router.get("/api-inventory", response_model=list[ApiInventoryResponse])
+def list_api_endpoints(
+    principal: CurrentPrincipal = Depends(require_permission("assets:read")),
+    db: Session = Depends(get_db),
+) -> list[ApiInventoryResponse]:
+    return expansion_service.list_api_inventory(db, principal.organization_id)
 
 
 @router.post("/api-inventory", response_model=ApiInventoryResponse, status_code=status.HTTP_201_CREATED)
