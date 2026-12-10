@@ -1,0 +1,11 @@
+title: NTLM Pass-the-Hash Lateral Movement
+id: securesphere-sigma-05-pass-the-hash
+status: stable
+level: critical
+tags:
+  - attack.t1550.002
+detection:
+  selection:
+    event_type: ntlm_auth
+    message|contains: workstation_mismatch
+  condition: selection
