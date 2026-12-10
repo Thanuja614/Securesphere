@@ -1,0 +1,17 @@
+{
+  "feed_id": "securesphere-synthetic-02",
+  "tlp": "TLP:GREEN",
+  "synthetic": true,
+  "indicators": [
+    {
+      "type": "ipv4-addr",
+      "value": "198.51.100.12",
+      "confidence": 85
+    },
+    {
+      "type": "domain-name",
+      "value": "c2-sim-02.example.invalid",
+      "confidence": 90
+    }
+  ]
+}
