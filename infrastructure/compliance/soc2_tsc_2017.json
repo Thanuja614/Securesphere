@@ -1,0 +1,9 @@
+{
+  "framework": "SOC2-TSC",
+  "categories": [
+    "Security",
+    "Availability",
+    "Confidentiality",
+    "ProcessingIntegrity"
+  ]
+}
