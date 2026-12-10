@@ -1,0 +1,22 @@
+[
+  {
+    "cve_id": "CVE-2026-20411",
+    "title": "OpenSSL TLS Handshake Buffer Bounds Issue",
+    "description": "Out-of-bounds read in TLS session ticket parser mitigated in 3.2.4.",
+    "cvss_score": 8.4,
+    "affected_product": "openssl",
+    "fixed_version": "3.2.4",
+    "remediation": "Upgrade libssl and openssl packages to >= 3.2.4 across tier-0 servers.",
+    "source_feed": "securesphere-offline-cve-feed"
+  },
+  {
+    "cve_id": "CVE-2026-11902",
+    "title": "PostgreSQL PL/pgSQL Extension Privilege Boundary Defect",
+    "description": "Authenticated low-privilege role escalation under non-default search_path.",
+    "cvss_score": 7.2,
+    "affected_product": "postgresql",
+    "fixed_version": "16.6",
+    "remediation": "Patch PostgreSQL cluster to 16.6 and pin extension schema search paths.",
+    "source_feed": "securesphere-offline-cve-feed"
+  }
+]
