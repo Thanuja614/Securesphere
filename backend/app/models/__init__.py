@@ -32,6 +32,15 @@ from app.models.logs import LogSource, SecurityEvent
 from app.models.malware import FileAnalysisRecord, YaraRule
 from app.models.ml_analytics import AnomalyDetectionResult, MLModelEvaluation
 from app.models.network import NetworkFlowEvent
+from app.models.operations_suite import (
+    AwarenessCampaign,
+    DisasterRecoveryPlan,
+    IncidentCostRecord,
+    KnowledgeArticle,
+    SecurityPolicy,
+    ThreatHuntQuery,
+    TrainingCompletion,
+)
 from app.models.organization import Organization, PasswordPolicy
 from app.models.threat_intel import IndicatorRelationship, ThreatIndicator
 from app.models.vulnerabilities import AssetVulnerability, Vulnerability
@@ -45,20 +54,24 @@ __all__ = [
     "AuditLog",
     "AuthorizationScope",
     "AutomationPlaybook",
+    "AwarenessCampaign",
     "ChainOfCustodyEvent",
     "CloudResourcePosture",
     "ComplianceControl",
     "DetectionRule",
+    "DisasterRecoveryPlan",
     "DlpPolicyEvent",
     "EndpointAgentRecord",
     "ExternalExposureRecord",
     "FileAnalysisRecord",
     "ForensicCase",
     "Incident",
+    "IncidentCostRecord",
     "IncidentEvidence",
     "IncidentTask",
     "IncidentTimelineEntry",
     "IndicatorRelationship",
+    "KnowledgeArticle",
     "LogSource",
     "MFABackupCode",
     "MLModelEvaluation",
@@ -72,10 +85,13 @@ __all__ = [
     "SecurityAlert",
     "SecurityConfigBaseline",
     "SecurityEvent",
+    "SecurityPolicy",
     "SecurityRecommendation",
     "SoftwareInventory",
+    "ThreatHuntQuery",
     "ThreatIndicator",
     "ThreatInvestigation",
+    "TrainingCompletion",
     "User",
     "UserRole",
     "UserSession",
