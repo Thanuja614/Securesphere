@@ -1,0 +1,7 @@
+id: pb-ransomware-isolation
+trigger: malware.yara_match == Ransomware_Note_Extortion
+approval_required: true
+steps:
+  - isolate_endpoint_network
+  - snapshot_forensic_memory
+  - notify_ciso_escalation
