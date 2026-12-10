@@ -1,0 +1,11 @@
+title: Impossible Travel Geolocation Anomaly
+id: securesphere-sigma-03-impossible-travel
+status: stable
+level: high
+tags:
+  - attack.t1078
+detection:
+  selection:
+    event_type: auth_success
+    message|contains: geo_velocity_exceeded
+  condition: selection
