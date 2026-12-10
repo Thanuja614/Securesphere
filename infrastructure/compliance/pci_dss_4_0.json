@@ -1,0 +1,9 @@
+{
+  "framework": "PCI-DSS-4.0",
+  "requirements": [
+    "Req-3",
+    "Req-8",
+    "Req-10",
+    "Req-11"
+  ]
+}
