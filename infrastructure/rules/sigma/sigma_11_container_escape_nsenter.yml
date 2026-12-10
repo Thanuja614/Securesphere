@@ -1,0 +1,11 @@
+title: Container Namespace Breakout via nsenter
+id: securesphere-sigma-11-container-escape-nsenter
+status: stable
+level: critical
+tags:
+  - attack.t1611
+detection:
+  selection:
+    process_name|contains: nsenter
+    message|contains: --target 1
+  condition: selection
