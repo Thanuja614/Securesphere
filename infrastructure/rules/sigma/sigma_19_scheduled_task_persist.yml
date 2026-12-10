@@ -1,0 +1,11 @@
+title: Suspicious Scheduled Task Persistence Creation
+id: securesphere-sigma-19-scheduled-task-persist
+status: stable
+level: medium
+tags:
+  - attack.t1053.005
+detection:
+  selection:
+    process_name|contains: schtasks
+    message|contains: /create
+  condition: selection
