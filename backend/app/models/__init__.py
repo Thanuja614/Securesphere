@@ -7,6 +7,14 @@ from app.models.enterprise_ops import (
     ExternalExposureRecord,
     SecurityConfigBaseline,
 )
+from app.models.expansion import (
+    ApiEndpointInventory,
+    ChainOfCustodyEvent,
+    CloudResourcePosture,
+    DlpPolicyEvent,
+    ForensicCase,
+    VendorRiskRecord,
+)
 from app.models.governance import AutomationPlaybook, ComplianceControl, PlaybookExecution
 from app.models.iam import (
     AuditLog,
@@ -30,17 +38,22 @@ from app.models.vulnerabilities import AssetVulnerability, Vulnerability
 
 __all__ = [
     "AnomalyDetectionResult",
+    "ApiEndpointInventory",
     "Asset",
     "AssetRelationship",
     "AssetVulnerability",
     "AuditLog",
     "AuthorizationScope",
     "AutomationPlaybook",
+    "ChainOfCustodyEvent",
+    "CloudResourcePosture",
     "ComplianceControl",
     "DetectionRule",
+    "DlpPolicyEvent",
     "EndpointAgentRecord",
     "ExternalExposureRecord",
     "FileAnalysisRecord",
+    "ForensicCase",
     "Incident",
     "IncidentEvidence",
     "IncidentTask",
@@ -66,6 +79,7 @@ __all__ = [
     "User",
     "UserRole",
     "UserSession",
+    "VendorRiskRecord",
     "Vulnerability",
     "YaraRule",
 ]
