@@ -1,0 +1,11 @@
+title: SQL Injection Payload Signature in HTTP URI
+id: securesphere-sigma-12-sqli-probe-waf
+status: stable
+level: high
+tags:
+  - attack.t1190
+detection:
+  selection:
+    event_type: http_waf
+    message|contains: UNION SELECT
+  condition: selection
