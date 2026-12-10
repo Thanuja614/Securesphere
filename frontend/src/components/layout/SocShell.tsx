@@ -3,6 +3,7 @@ import {
   Activity,
   AlertTriangle,
   Bug,
+  Cloud,
   FileSearch,
   Globe,
   HardDrive,
@@ -10,6 +11,7 @@ import {
   Lock,
   LogOut,
   Network,
+  Radar,
   Search,
   Shield,
   ShieldCheck,
@@ -26,6 +28,8 @@ export type NavSectionId =
   | "investigations"
   | "assets"
   | "vulnerabilities"
+  | "attack-surface"
+  | "expansion"
   | "logs"
   | "network"
   | "threat-intel"
@@ -65,6 +69,8 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: "assets", label: "Asset Inventory", icon: <HardDrive className="h-4 w-4" /> },
       { id: "vulnerabilities", label: "Vulnerabilities", icon: <Lock className="h-4 w-4" /> },
+      { id: "attack-surface", label: "Attack Surface & Config", icon: <Radar className="h-4 w-4" /> },
+      { id: "expansion", label: "Cloud, DLP & Forensics", icon: <Cloud className="h-4 w-4" /> },
       { id: "compliance", label: "Compliance & Posture", icon: <ShieldCheck className="h-4 w-4" /> },
       { id: "playbooks", label: "Automation Playbooks", icon: <Workflow className="h-4 w-4" /> },
       { id: "iam", label: "Identity & Access", icon: <Users className="h-4 w-4" /> },

@@ -235,3 +235,60 @@ def register_api_inventory(
     db.commit()
     db.refresh(row)
     return ApiInventoryResponse.model_validate(row, from_attributes=True)
+
+
+def list_dlp_events(db: Session, organization_id: uuid.UUID) -> list[DlpEventResponse]:
+    rows = db.scalars(
+        select(DlpPolicyEvent)
+        .where(DlpPolicyEvent.organization_id == organization_id)
+        .order_by(DlpPolicyEvent.created_at.desc())
+    ).all()
+    return [DlpEventResponse.model_validate(r, from_attributes=True) for r in rows]
+
+
+def list_forensic_cases(db: Session, organization_id: uuid.UUID) -> list[ForensicCaseResponse]:
+    cases = db.scalars(
+        select(ForensicCase)
+        .where(ForensicCase.organization_id == organization_id)
+        .order_by(ForensicCase.created_at.desc())
+    ).all()
+    results: list[ForensicCaseResponse] = []
+    for case in cases:
+        events = db.scalars(
+            select(ChainOfCustodyEvent)
+            .where(ChainOfCustodyEvent.case_id == case.id)
+            .order_by(ChainOfCustodyEvent.occurred_at.asc())
+        ).all()
+        results.append(
+            ForensicCaseResponse(
+                id=case.id,
+                case_number=case.case_number,
+                title=case.title,
+                lead_examiner_email=case.lead_examiner_email,
+                status=case.status,
+                summary=case.summary,
+                custody_events=[
+                    CustodyEventResponse.model_validate(e, from_attributes=True) for e in events
+                ],
+                created_at=case.created_at,
+            )
+        )
+    return results
+
+
+def list_vendor_risks(db: Session, organization_id: uuid.UUID) -> list[VendorRiskResponse]:
+    rows = db.scalars(
+        select(VendorRiskRecord)
+        .where(VendorRiskRecord.organization_id == organization_id)
+        .order_by(VendorRiskRecord.inherent_risk_score.desc())
+    ).all()
+    return [VendorRiskResponse.model_validate(r, from_attributes=True) for r in rows]
+
+
+def list_api_inventory(db: Session, organization_id: uuid.UUID) -> list[ApiInventoryResponse]:
+    rows = db.scalars(
+        select(ApiEndpointInventory)
+        .where(ApiEndpointInventory.organization_id == organization_id)
+        .order_by(ApiEndpointInventory.created_at.desc())
+    ).all()
+    return [ApiInventoryResponse.model_validate(r, from_attributes=True) for r in rows]

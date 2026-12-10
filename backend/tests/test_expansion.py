@@ -109,3 +109,10 @@ def test_cloud_dlp_secrets_forensics_tprm_and_api_inventory(client: TestClient) 
     )
     assert api_inv.status_code == 201
     assert len(api_inv.json()["risk_findings"]) == 3
+
+    # Verify list endpoints for UI consumption
+    assert len(client.get("/api/v1/expansion/dlp/events", headers=headers).json()) >= 1
+    cases = client.get("/api/v1/expansion/forensics/cases", headers=headers).json()
+    assert len(cases) >= 1 and len(cases[0]["custody_events"]) == 1
+    assert len(client.get("/api/v1/expansion/tprm/vendors", headers=headers).json()) >= 1
+    assert len(client.get("/api/v1/expansion/api-inventory", headers=headers).json()) >= 1
