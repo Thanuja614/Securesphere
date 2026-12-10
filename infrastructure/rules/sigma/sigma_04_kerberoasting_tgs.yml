@@ -1,0 +1,11 @@
+title: Kerberoasting Service Ticket Request Burst
+id: securesphere-sigma-04-kerberoasting-tgs
+status: stable
+level: critical
+tags:
+  - attack.t1558.003
+detection:
+  selection:
+    event_type: kerberos_tgs
+    message|contains: RC4_HMAC
+  condition: selection
