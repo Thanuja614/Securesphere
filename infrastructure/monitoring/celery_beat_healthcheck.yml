@@ -1,0 +1,4 @@
+worker:
+  queue: securesphere_default
+  heartbeat_interval_seconds: 30
+  max_task_runtime_seconds: 300
