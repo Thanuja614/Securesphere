@@ -1,0 +1,11 @@
+title: Internal Workstation Lateral RDP Pivot
+id: securesphere-sigma-18-lateral-rdp-pivot
+status: stable
+level: medium
+tags:
+  - attack.t1021.001
+detection:
+  selection:
+    event_type: rdp_session
+    message|contains: non_jump_host
+  condition: selection
