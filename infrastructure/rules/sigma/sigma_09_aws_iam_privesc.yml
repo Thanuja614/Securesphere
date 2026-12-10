@@ -1,0 +1,11 @@
+title: AWS IAM Policy Privilege Escalation
+id: securesphere-sigma-09-aws-iam-privesc
+status: stable
+level: critical
+tags:
+  - attack.t1098
+detection:
+  selection:
+    event_type: cloudtrail
+    message|contains: AttachUserPolicy
+  condition: selection
