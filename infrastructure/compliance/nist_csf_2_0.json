@@ -1,0 +1,11 @@
+{
+  "framework": "NIST-CSF-2.0",
+  "functions": [
+    "GOVERN",
+    "IDENTIFY",
+    "PROTECT",
+    "DETECT",
+    "RESPOND",
+    "RECOVER"
+  ]
+}
