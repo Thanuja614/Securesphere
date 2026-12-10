@@ -1,0 +1,17 @@
+{
+  "framework": "ISO-27001-2022",
+  "controls": [
+    {
+      "id": "A.5.15",
+      "title": "Access Control"
+    },
+    {
+      "id": "A.8.15",
+      "title": "Logging"
+    },
+    {
+      "id": "A.8.24",
+      "title": "Use of Cryptography"
+    }
+  ]
+}
