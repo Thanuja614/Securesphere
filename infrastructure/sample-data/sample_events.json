@@ -1,0 +1,24 @@
+[
+  {
+    "timestamp": "2026-12-10T01:15:00Z",
+    "category": "authentication",
+    "event_action": "user.login.failed",
+    "severity": "medium",
+    "outcome": "failure",
+    "actor_username": "svc_deploy",
+    "source_ip": "198.51.100.42",
+    "hostname": "bastion-01.corp.internal",
+    "message": "Repeated SSH authentication failure detected for service account"
+  },
+  {
+    "timestamp": "2026-12-10T01:17:10Z",
+    "category": "process",
+    "event_action": "process.started",
+    "severity": "high",
+    "outcome": "success",
+    "actor_username": "svc_deploy",
+    "hostname": "app-prod-03.corp.internal",
+    "process_name": "certutil.exe",
+    "message": "Unexpected certutil URL download attempt flagged for defensive triage"
+  }
+]

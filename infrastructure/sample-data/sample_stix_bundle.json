@@ -1,0 +1,30 @@
+{
+  "type": "bundle",
+  "id": "bundle--6f3e07d2-8a4a-4b1e-a0a8-2a7a11111111",
+  "objects": [
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--11111111-2222-4333-8444-555555555555",
+      "created": "2026-12-09T12:00:00Z",
+      "name": "Suspicious C2 Scanning Origin (Lab Synthetic)",
+      "pattern": "[ipv4-addr:value = '203.0.113.77']",
+      "pattern_type": "stix",
+      "confidence": 88,
+      "labels": ["command-and-control", "credential-stuffing"],
+      "description": "Authorized lab synthetic STIX 2.1 indicator for defensive correlation testing."
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--22222222-3333-4444-8555-666666666666",
+      "created": "2026-12-09T12:05:00Z",
+      "name": "Synthetic DGA Lookup Domain",
+      "pattern": "[domain-name:value = 'xj8q2k9v-beacon.example.net']",
+      "pattern_type": "stix",
+      "confidence": 80,
+      "labels": ["dga", "beaconing"],
+      "description": "Safe synthetic domain IOC for DNS analytics validation."
+    }
+  ]
+}

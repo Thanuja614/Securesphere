@@ -1,0 +1,15 @@
+title: Suspicious Certutil Living-off-the-Land Transfer
+id: 9b4b2a10-1f8e-4e43-90e3-000000000101
+status: experimental
+description: Detects defensive telemetry references to certutil process invocation outside maintenance windows.
+level: high
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    process_name|contains: certutil
+  condition: selection
+tags:
+  - attack.defense_evasion
+  - attack.t1105
