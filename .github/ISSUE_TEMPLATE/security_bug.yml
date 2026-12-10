@@ -1,0 +1,9 @@
+name: Security Bug
+description: Report a bug in SecureSphere detection, auth, or UI
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module
+    validations:
+      required: true
