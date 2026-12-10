@@ -1,0 +1,11 @@
+title: MFA Push Bombing Approval Fatigue Burst
+id: securesphere-sigma-14-mfa-fatigue-push
+status: stable
+level: high
+tags:
+  - attack.t1621
+detection:
+  selection:
+    event_type: mfa_challenge
+    message|contains: push_denied_repeatedly
+  condition: selection
