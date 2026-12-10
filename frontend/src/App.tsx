@@ -16,6 +16,7 @@ import { LogExplorerView } from "./features/logs/LogExplorerView";
 import { MalwareAnalysisView } from "./features/malware/MalwareAnalysisView";
 import { AnomalyMlView } from "./features/ml/AnomalyMlView";
 import { NetworkMonitorView } from "./features/network/NetworkMonitorView";
+import { SecurityOperationsSuiteView } from "./features/operations/SecurityOperationsSuiteView";
 import { PlaybooksView } from "./features/playbooks/PlaybooksView";
 import { VulnerabilityView } from "./features/vulnerabilities/VulnerabilityView";
 import type { AuthenticatedUser } from "./types/api";
@@ -85,6 +86,8 @@ export function App() {
         return <EnterpriseExpansionView />;
       case "compliance":
         return <CompliancePostureView />;
+      case "sec-programs":
+        return <SecurityOperationsSuiteView />;
       case "playbooks":
         return <PlaybooksView />;
       case "iam":

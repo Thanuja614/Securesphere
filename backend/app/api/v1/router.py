@@ -20,6 +20,7 @@ from app.api.v1.endpoints import (
     malware,
     ml_analytics,
     network,
+    operations_suite,
     threat_intel,
     vulnerabilities,
 )
@@ -42,3 +43,4 @@ api_v1_router.include_router(intelligence.router)
 api_v1_router.include_router(enterprise_ops.router)
 api_v1_router.include_router(governance.router)
 api_v1_router.include_router(expansion.router)
+api_v1_router.include_router(operations_suite.router)

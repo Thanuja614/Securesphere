@@ -36,6 +36,7 @@ export type NavSectionId =
   | "malware"
   | "anomaly-ml"
   | "compliance"
+  | "sec-programs"
   | "playbooks"
   | "iam";
 
@@ -72,6 +73,7 @@ const NAV_GROUPS: NavGroup[] = [
       { id: "attack-surface", label: "Attack Surface & Config", icon: <Radar className="h-4 w-4" /> },
       { id: "expansion", label: "Cloud, DLP & Forensics", icon: <Cloud className="h-4 w-4" /> },
       { id: "compliance", label: "Compliance & Posture", icon: <ShieldCheck className="h-4 w-4" /> },
+      { id: "sec-programs", label: "Programs & Hunting", icon: <Search className="h-4 w-4" /> },
       { id: "playbooks", label: "Automation Playbooks", icon: <Workflow className="h-4 w-4" /> },
       { id: "iam", label: "Identity & Access", icon: <Users className="h-4 w-4" /> },
     ],
